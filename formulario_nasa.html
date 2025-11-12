@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login NASA</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        font-family: "Orbitron", sans-serif;
+        background: url("fundo.jpg") no-repeat center center fixed;
+        background-size: cover;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .form-container {
+        background-color: rgba(0, 0, 0, 0.8);
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(0, 200, 255, 0.6);
+        text-align: center;
+        width: 300px;
+      }
+
+      h2 {
+        color: #00bfff;
+        margin-bottom: 20px;
+      }
+
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 5px;
+        background-color: #111;
+        color: #00e5ff;
+        font-size: 14px;
+        outline: none;
+      }
+
+      button {
+        width: 100%;
+        padding: 10px;
+        background-color: #00bfff;
+        border: none;
+        border-radius: 5px;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      button:hover {
+        background-color: #009acd;
+      }
+
+      .footer {
+        margin-top: 15px;
+        font-size: 12px;
+        color: #ccc;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="form-container">
+      <h2>🪐 NASA Login</h2>
+      <form id="nasaForm">
+        <input type="text" id="usuario" placeholder="Usuário" required />
+        <input type="password" id="senha" placeholder="Senha" required />
+        <button type="submit">Entrar / Cadastrar</button>
+      </form>
+      <div class="footer">Sistema Interno da NASA 🚀</div>
+    </div>
+
+    <script>
+      document
+        .getElementById("nasaForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const usuario = document.getElementById("usuario").value.trim();
+          const senha = document.getElementById("senha").value.trim();
+
+          if (!usuario || !senha) {
+            alert("Preencha todos os campos!");
+            return;
+          }
+
+          // Recupera ou cria base JSON local
+          let usuarios =
+            JSON.parse(localStorage.getItem("usuarios_nasa")) || [];
+
+          // Verifica se já existe
+          const existente = usuarios.find((u) => u.usuario === usuario);
+
+          if (existente) {
+            // Autenticação
+            if (existente.senha === senha) {
+              alert(`Bem-vindo de volta, ${usuario}!`);
+              window.location.href = "dashboard-3i-atlas.html";
+            } else {
+              alert("Senha incorreta!");
+            }
+          } else {
+            // Cadastrar novo usuário
+            usuarios.push({ usuario, senha });
+            localStorage.setItem("usuarios_nasa", JSON.stringify(usuarios));
+            alert(`Usuário ${usuario} cadastrado com sucesso!`);
+            window.location.href = "dashboard-3i-atlas.html";
+          }
+        });
+    </script>
+  </body>
+</html>
